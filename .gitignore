@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env.local
+.data
+data/materials/*
+!data/materials/README.md
+*.tsbuildinfo
+next-env.d.ts

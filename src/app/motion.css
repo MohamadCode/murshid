@@ -1,0 +1,97 @@
+/* ───────────────────────────────────────────────────────────────
+   طبقة الحركة
+   كل ما هنا اختياري بالصنف، ويبدأ من حالة مرئية، ويُسكَت بـ
+   prefers-reduced-motion أو مفتاح «تقليل الحركة» في الإتاحة.
+   ─────────────────────────────────────────────────────────────── */
+:root { --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ظهور عند التمرير: المحتوى يبقى مرئيًا حتى يكتمل تحميل الواجهة. */
+.reveal { transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo); }
+html[data-reveal] .reveal:not([data-in]) { opacity: 0; transform: translateY(22px); }
+
+/* دخول الصفحة لكل صفحة داخل التطبيق */
+@keyframes page-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.page-enter > * { animation: page-rise 0.55s var(--ease-out-expo) both; }
+.page-enter > *:nth-child(2) { animation-delay: 60ms; }
+.page-enter > *:nth-child(3) { animation-delay: 110ms; }
+.page-enter > *:nth-child(4) { animation-delay: 150ms; }
+.page-enter > *:nth-child(n+5) { animation-delay: 190ms; }
+
+/* رأس الصفحة: مربّع الأيقونة وهالة برتقالية بطيئة خلف العنوان */
+.page-head { position: relative; isolation: isolate; }
+.page-head::before {
+  content: ""; position: absolute; z-index: -1;
+  inset-block: -3rem -1rem; inset-inline-start: -4rem; width: 26rem; max-width: 80vw;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-flare) 18%, transparent), transparent);
+  animation: aura-drift 14s ease-in-out infinite alternate; pointer-events: none;
+}
+@keyframes aura-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(2.5rem, 0.8rem, 0) scale(1.15); } }
+
+.glyph {
+  position: relative; display: grid; place-items: center; flex: none;
+  width: 3.25rem; height: 3.25rem; border-radius: 1rem;
+  color: var(--color-brand); background: var(--color-brand-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-flare) 28%, transparent);
+  animation: glyph-in 0.7s var(--ease-out-expo) both;
+}
+.glyph::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-flare) 45%, transparent);
+  animation: glyph-ping 3.6s 1s ease-out 3;
+}
+.glyph > svg { animation: glyph-float 5s ease-in-out infinite; }
+@keyframes glyph-in { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes glyph-ping { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-flare) 45%, transparent); } 60%, 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes glyph-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+/* البطاقات تستجيب للمؤشر، وأشرطة التقدّم تمتلئ */
+.card { transition: border-color 0.25s, box-shadow 0.35s var(--ease-out-expo); }
+@media (hover: hover) {
+  .card:hover { border-color: color-mix(in oklab, var(--color-flare) 30%, var(--color-line)); box-shadow: var(--shadow-lift); }
+}
+.bar-grow { transform-origin: left; animation: bar-grow 1.1s 0.25s var(--ease-out-expo) both; }
+[dir="rtl"] .bar-grow { transform-origin: right; }
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (hover: hover) {
+  .btn-primary:hover { box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--color-flare) 70%, transparent); transform: translateY(-1px); }
+}
+
+/* كتل الجدول تهبط في مكانها */
+.sched-block { animation: sched-in 0.55s var(--ease-out-expo) both; transform-origin: top; }
+@keyframes sched-in { from { opacity: 0; transform: scaleY(0.2) translateY(-6px); } to { opacity: 1; transform: none; } }
+.tab-swap { animation: page-rise 0.45s var(--ease-out-expo) both; }
+
+/* قسم داكن في كلا الوضعين */
+.island-dark {
+  color-scheme: dark;
+  --color-paper: #0a0a0c; --color-paper-2: #141417; --color-surface: #131316; --color-sunken: #141417;
+  --color-ink: #f4f1ea; --color-ink-2: #c9c6bf; --color-muted: #a5a2aa;
+  --color-line: #2a2a30; --color-line-soft: #222228; --color-line-strong: #6a6a72;
+  --color-brand: #f26b0f; --color-brand-dark: #ff8a3d; --color-brand-soft: #2a1608;
+  --color-accent: #ff9a52; --color-accent-soft: #331b0b; --color-on-fill: #0a0a0c;
+  color: var(--color-ink);
+}
+
+/* واجهة الصفحة العامة */
+.hero-aura { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hero-aura::before, .hero-aura::after { content: ""; position: absolute; border-radius: 50%; }
+.hero-aura::before {
+  width: 46rem; height: 46rem; inset-block-start: -22rem; inset-inline-end: -12rem;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-flare) 28%, transparent), transparent);
+  animation: aura-drift 16s ease-in-out infinite alternate;
+}
+.hero-aura::after {
+  width: 30rem; height: 30rem; inset-block-end: -14rem; inset-inline-start: -8rem;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-flare) 16%, transparent), transparent);
+  animation: aura-drift 20s ease-in-out infinite alternate-reverse;
+}
+.hero-in > * { animation: page-rise 0.9s var(--ease-out-expo) both; }
+.hero-in > *:nth-child(2) { animation-delay: 90ms; }
+.hero-in > *:nth-child(3) { animation-delay: 180ms; }
+.hero-card { animation: page-rise 1s 0.25s var(--ease-out-expo) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveal] .reveal:not([data-in]) { opacity: 1; transform: none; }
+}
+html.a11y-motion[data-reveal] .reveal:not([data-in]) { opacity: 1; transform: none; }
+section[id] { scroll-margin-top: 5rem; }

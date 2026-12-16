@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   مُرشد — نظام التصميم
+   فاتح: ورق أبيض دافئ، حبر شبه أسود، هوية برتقالية.
+   داكن: أسود حقيقي، حبر عظمي، والبرتقالي نفسه مُضاء.
+   --color-brand برتقالي آمن للنص (روابط وتعبئة بنص أبيض)، و--color-flare هو
+   البرتقالي الصريح للأسطح الزخرفية الكبيرة والحركة فقط.
+   كل الرموز الدلالية القديمة (ok / warn / bad / info / sunken …) ما زالت
+   معرَّفة هنا ومربوطة باللوحة الجديدة، حتى لا تنكسر أي صفحة.
+   ========================================================================= */
+
+@theme {
+  /* ---- أسطح وحبر ---- */
+  --color-paper: #faf8f4;
+  --color-paper-2: #f1ede6;
+  --color-surface: #ffffff;
+  --color-sunken: #f1ede6;
+  --color-ink: #16161a;
+  --color-ink-2: #46464e;
+  --color-muted: #6b6b76;
+  --color-soft: #8c8a85;
+  --color-line: #e8e4dd;
+  --color-line-soft: #efebe4;
+  --color-line-strong: #8c8a85;
+  --color-panel: #16161a;
+  --color-panel-2: #22222a;
+  --color-scrim: rgb(22 22 26 / 0.45);
+
+  /* ---- الهوية ---- */
+  --color-brand: #b34a08;
+  --color-brand-dark: #8f3b06;
+  --color-brand-deep: #6d2d04;
+  --color-brand-soft: #fff1e6;
+  --color-brand-tint: #ffe3cf;
+  --color-flare: #f26b0f;
+  --color-accent: #ad4707;
+  --color-accent-soft: #ffe8d3;
+  --color-on-fill: #ffffff;
+
+  /* ---- دلالات الحالة (مربوطة باللوحة) ---- */
+  --color-ok: #1f5e49;
+  --color-ok-soft: #eaf3ef;
+  --color-warn: #7a5b04;
+  --color-warn-soft: #fcf6dc;
+  --color-bad: #b42318;
+  --color-bad-soft: #fbeae7;
+  --color-info: #34506a;
+  --color-info-soft: #eef2f5;
+  --color-danger: #b42318;
+  --color-danger-soft: #fbeae7;
+
+  /* ---- سلالم الحالة ---- */
+  --color-green-50: #eaf3ef;  --color-green-100: #dcebe4; --color-green-200: #bcd9cc;
+  --color-green-300: #93c1ae; --color-green-400: #5fa287; --color-green-500: #3e8a6e;
+  --color-green-600: #2c7259; --color-green-700: #1f5e49; --color-green-800: #174a3a;
+  --color-green-900: #123a2e;
+  --color-amber-50: #fcf6dc;  --color-amber-100: #f9efc4; --color-amber-200: #f1de92;
+  --color-amber-300: #e6c85a; --color-amber-400: #d6ae1f; --color-amber-500: #b88f0a;
+  --color-amber-600: #8f6d05; --color-amber-700: #7a5b04; --color-amber-800: #664b03;
+  --color-amber-900: #523c02;
+  --color-red-50: #fbefed;    --color-red-100: #f8e1dd;  --color-red-200: #f0c4bd;
+  --color-red-300: #e59c91;   --color-red-400: #d4705f;  --color-red-500: #c44b38;
+  --color-red-600: #b42318;   --color-red-700: #9b1f16;  --color-red-800: #7f1a13;
+  --color-red-900: #65150f;
+  --color-blue-50: #eef2f5;   --color-blue-100: #e1e8ee; --color-blue-200: #c6d3de;
+  --color-blue-300: #9fb3c4;  --color-blue-500: #5a7690; --color-blue-600: #45617b;
+  --color-blue-700: #34506a;  --color-blue-800: #2a4257; --color-blue-900: #203447;
+  --color-white: #ffffff;
+  --color-gray-50: #f7f6f3;   --color-gray-100: #efede9; --color-gray-200: #e6e3dd;
+  --color-gray-300: #d2cfc8;  --color-gray-400: #a3a19b; --color-gray-500: #7c7c82;
+  --color-gray-600: #5d5d66;  --color-gray-700: #46464e; --color-gray-800: #2b2b31;
+  --color-gray-900: #16161a;
+
+  /* ---- الخطوط ---- */
+  --font-sans: var(--font-plex), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-naskh), var(--font-plex), serif;
+  --text-2xs: 0.75rem;
+
+  /* ---- الشكل ---- */
+  --radius-card: 14px;
+  --radius-field: 10px;
+
+  /* ---- العمق: إزاحة + تمويه ناعم، لا توهّج ---- */
+  --shadow-panel: 0 1px 2px rgb(22 22 26 / 0.05), 0 8px 24px -12px rgb(22 22 26 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(22 22 26 / 0.05), 0 18px 40px -16px rgb(22 22 26 / 0.22);
+  --shadow-press: 0 1px 2px rgb(22 22 26 / 0.12);
+  --shadow-e1: var(--shadow-panel);
+  --shadow-e2: var(--shadow-panel);
+  --shadow-e3: var(--shadow-lift);
+
+  /* ---- الحركة ---- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* ============================================================================
+   الوضع الداكن — أسود وبرتقالي. التفريق يأتي من الخطوط الرفيعة لا من التوهّج.
+   سلالم الحالة مقلوبة حتى تبقى bg-*-50/100 تظليلات هادئة و text-*-700/800 مقروءة.
+   ========================================================================= */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0a0a0c;
+  --color-paper-2: #141417;
+  --color-surface: #131316;
+  --color-sunken: #141417;
+  --color-ink: #f4f1ea;
+  --color-ink-2: #c9c6bf;
+  --color-muted: #a5a2aa;
+  --color-soft: #8b8891;
+  --color-line: #2a2a30;
+  --color-line-soft: #222228;
+  --color-line-strong: #6a6a72;
+  --color-panel: #0e0e10;
+  --color-panel-2: #16161a;
+  --color-scrim: rgb(0 0 0 / 0.65);
+
+  --color-brand: #f26b0f;
+  --color-brand-dark: #ff8a3d;
+  --color-brand-deep: #ffab74;
+  --color-brand-soft: #2a1608;
+  --color-brand-tint: #3a1e0b;
+  --color-accent: #ff9a52;
+  --color-accent-soft: #331b0b;
+  --color-on-fill: #0a0a0c;
+
+  --color-ok: #88c3aa;   --color-ok-soft: #15241f;
+  --color-warn: #e0c264; --color-warn-soft: #261f0a;
+  --color-bad: #ec9688;  --color-bad-soft: #2b1b18;
+  --color-info: #a4bbce; --color-info-soft: #171e24;
+  --color-danger: #ec9688; --color-danger-soft: #2b1b18;
+
+  --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 44px -18px rgb(0 0 0 / 0.85);
+  --shadow-press: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-e1: var(--shadow-panel);
+  --shadow-e2: var(--shadow-panel);
+  --shadow-e3: var(--shadow-lift);
+
+  --color-green-50: #15241f;  --color-green-100: #1a2c26; --color-green-200: #22392f;
+  --color-green-300: #2e5244; --color-green-400: #417661; --color-green-500: #55957c;
+  --color-green-600: #6cad93; --color-green-700: #88c3aa; --color-green-800: #a5d5c0;
+  --color-green-900: #c3e6d6;
+  --color-amber-50: #261f0a;  --color-amber-100: #30270c; --color-amber-200: #473a12;
+  --color-amber-300: #66511a; --color-amber-400: #8f7222; --color-amber-500: #b8932d;
+  --color-amber-600: #d2b04a; --color-amber-700: #e0c264; --color-amber-800: #ead486;
+  --color-amber-900: #f2e3ad;
+  --color-red-50: #2b1b18;    --color-red-100: #3a211d;  --color-red-200: #552b25;
+  --color-red-300: #7a3b32;   --color-red-400: #a34f42;  --color-red-500: #c86656;
+  --color-red-600: #e07d6d;   --color-red-700: #ec9688;  --color-red-800: #f3b1a6;
+  --color-red-900: #f8ccc4;
+  --color-blue-50: #171e24;   --color-blue-100: #1c252d; --color-blue-200: #28343f;
+  --color-blue-300: #3b4d5d;  --color-blue-500: #7090a9; --color-blue-600: #8ba6bc;
+  --color-blue-700: #a4bbce;  --color-blue-800: #bdcedd; --color-blue-900: #d4e1eb;
+  --color-gray-50: #111114;   --color-gray-100: #19191d; --color-gray-200: #2a2a30;
+  --color-gray-300: #3a3a41;  --color-gray-400: #5a5a62; --color-gray-500: #85858d;
+  --color-gray-600: #a3a1a8;  --color-gray-700: #c9c6bf; --color-gray-800: #e2dfd8;
+  --color-gray-900: #f4f1ea;
+
+  --sched-mix: 55%;
+  --sched-text: #f6f3ec;
+  --map-bg: #121215; --map-path: #34343a; --map-stairs: #46464d; --map-block: #1d1d22;
+  --map-block-edge: #4a4a52; --map-text: #f4f1ea; --map-text-2: #b3afa5; --map-halo: #0e0e10;
+  --map-academic: #2b1c10; --map-admin: #29252e; --map-library: #302a1c; --map-services: #2e271f;
+  --map-health: #33211e; --map-mosque: #202a21; --map-sports: #232b1f; --map-housing: #2a252c;
+  --map-parking: #262826; --map-gate: #2a2b27; --map-alert-fill: #3a211d;
+}
+:root[data-theme="dark"] body { background: var(--color-paper); }
+
+/* قيم الوضع الفاتح للخرائط (معرَّفة مرة واحدة حتى تستخدمها الـ SVG عبر var()) */
+:root {
+  --sched-mix: 100%;
+  --sched-text: #ffffff;
+  --map-bg: #f3f0ea; --map-path: #e2ded6; --map-stairs: #c9c1b1; --map-block: #e7e4dd;
+  --map-block-edge: #a39c8e; --map-text: #1a1d1b; --map-text-2: #454a46; --map-halo: #ffffff;
+  --map-academic: #fbe8d8; --map-admin: #e9e4ee; --map-library: #f1e6cc; --map-services: #efe2d3;
+  --map-health: #f2dcd8; --map-mosque: #dfe9df; --map-sports: #e2eadb; --map-housing: #e8e2ea;
+  --map-parking: #e7e4dd; --map-gate: #dedad1; --map-alert-fill: #f2dcd8;
+}
+
+/* مستند قابل للطباعة (السيرة الذاتية) يُعرض دائمًا على ورق أبيض. */
+.theme-light {
+  color-scheme: light;
+  --color-paper: #faf8f4; --color-paper-2: #f1ede6; --color-surface: #ffffff; --color-sunken: #f1ede6;
+  --color-ink: #16161a; --color-ink-2: #46464e; --color-muted: #6b6b76;
+  --color-line: #e8e4dd; --color-line-soft: #efebe4; --color-line-strong: #8c8a85;
+  --color-brand: #b34a08; --color-on-fill: #ffffff;
+  color: var(--color-ink);
+}
+
+/* زر المظهر يعرض أيقونة الوضع الآخر */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+.when-light { display: contents; }
+.when-dark { display: none; }
+:root[data-theme="dark"] .when-dark { display: contents; }
+:root[data-theme="dark"] .when-light { display: none; }
+
+/* ============================================================================
+   الأساس
+   ========================================================================= */
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+h1, h2, h3, h4 { line-height: 1.35; text-wrap: balance; }
+p { text-wrap: pretty; }
+.tabular, .tabular-nums { font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-brand-soft); color: var(--color-ink); }
+
+/* الجوال: حجم خط أقل من 16px يجعل iOS يكبّر الصفحة عند التركيز. */
+input, select, textarea, button { font-family: inherit; font-size: 16px; }
+@media (min-width: 768px) { input, select, textarea, button { font-size: inherit; } }
+
+* { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { -webkit-touch-callout: none; }
+button, [role="button"], label, .no-select { user-select: none; }
+
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+input, textarea { caret-color: var(--color-brand); }
+* { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================================================
+   تفضيلات الإتاحة
+   ========================================================================= */
+html.a11y-large { font-size: 18px; }
+html.a11y-xlarge { font-size: 20px; }
+html.a11y-contrast {
+  --color-muted: #2a2a2a; --color-ink-2: #1f1f1f; --color-line: #555; --color-line-strong: #333;
+  --color-paper: #ffffff; --color-paper-2: #f2f2f2; --color-sunken: #f2f2f2; --color-brand: #8a3a05;
+}
+html[data-theme="dark"].a11y-contrast {
+  --color-muted: #d6d3cb; --color-ink-2: #e4e1d9; --color-ink: #ffffff; --color-line: #8a8a84;
+  --color-paper: #000000; --color-paper-2: #131316; --color-surface: #0c0c0e; --color-sunken: #131316;
+  --color-brand: #ff8a3d;
+}
+html.a11y-contrast body { filter: contrast(1.08); }
+html.a11y-dyslexia body { letter-spacing: 0.03em; word-spacing: 0.12em; line-height: 2; }
+html.a11y-links a:not(.btn):not(.btn-primary):not(.btn-ghost):not(.btn-dark) { text-decoration: underline; }
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   المكوّنات
+   ========================================================================= */
+@utility panel { @apply rounded-[14px] border border-line/70 bg-surface shadow-panel; }
+@utility card { @apply panel min-w-0 p-5 md:p-6; }
+
+@utility card-link {
+  @apply panel block transition-[transform,box-shadow,border-color] duration-200 ease-out;
+}
+@media (hover: hover) {
+  .card-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: color-mix(in oklab, var(--color-flare) 38%, var(--color-line)); }
+}
+.card-link:active { transform: translateY(0) scale(0.995); }
+
+@utility btn {
+  @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-semibold whitespace-nowrap transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0;
+}
+@utility btn-primary { @apply btn bg-brand text-on-fill shadow-press hover:bg-brand-dark; }
+@utility btn-ghost { @apply btn border border-line bg-surface text-ink shadow-press hover:border-line-strong hover:bg-paper-2; }
+@utility btn-dark { @apply btn bg-ink text-paper hover:bg-ink-2; }
+@utility btn-quiet { @apply inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-brand underline-offset-4 hover:underline disabled:opacity-50; }
+@utility btn-danger { @apply btn bg-danger text-on-fill shadow-press hover:bg-red-700; }
+
+@utility input {
+  @apply w-full rounded-[10px] border border-line-strong/70 bg-surface px-3 py-2 text-[15px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-soft hover:border-ink-2 focus:border-brand focus:ring-4 focus:ring-brand/15 disabled:bg-paper-2 disabled:text-soft;
+}
+@utility label { @apply mb-1.5 block text-[13px] font-semibold text-ink-2; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold leading-5 whitespace-nowrap; }
+@utility eyebrow { @apply text-[13px] font-semibold text-muted; }
+
+/* رقم خطوة صغير داخل العناوين المتسلسلة */
+@utility step {
+  @apply inline-grid place-items-center w-[1.4rem] h-[1.4rem] rounded-full
+         bg-brand text-on-fill text-[11px] font-bold align-middle me-2 shrink-0;
+}
+
+/* شريط هادئ خلف رؤوس الصفحات */
+@utility header-wash { background: transparent; }
+
+@layer components {
+  button.chip, a.chip { min-height: 2rem; padding-inline: 0.75rem; cursor: pointer; }
+  .table { width: 100%; font-size: 0.875rem; border-collapse: collapse; }
+  .table th { @apply border-b border-line px-3 py-2.5 text-start text-xs font-semibold text-muted; background: var(--color-surface); }
+  .table td { @apply border-b border-line px-3 py-3 align-top; }
+  .table tbody tr:last-child td { border-bottom: 0; }
+  @media (hover: hover) { .table tbody tr:hover { background: var(--color-paper-2); } }
+  select.input { padding-inline-end: 2rem; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-brand); width: 1.05rem; height: 1.05rem; }
+  input[type="range"] { accent-color: var(--color-brand); }
+}
+
+@media (pointer: coarse) {
+  .btn, .btn-primary, .btn-ghost, .btn-dark, .btn-danger, .tap-44, .input { min-height: 44px; }
+}
+
+/* --- أكثر أخطاء التجاوب شيوعًا: ابن الشبكة عرضه الأدنى auto ------------- */
+:where(main) :where(.grid, .flex) > * { min-width: 0; }
+.card { min-width: 0; }
+.card, .table td, .table th { overflow-wrap: anywhere; }
+.overflow-x-auto { max-width: 100%; }
+
+@media (max-width: 640px) {
+  .table th, .table td { white-space: nowrap; }
+}
+
+/* ============================================================================
+   الحركة — الدخول والتغذية الراجعة والتحميل
+   ========================================================================= */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: none; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes slide-side { from { opacity: 0; transform: translateX(var(--slide-from, 1rem)); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes grow-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-bad) 45%, transparent); } 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+@utility animate-rise { animation: rise 0.42s var(--ease-out-soft) both; }
+@utility animate-fade { animation: fade 0.3s ease both; }
+@utility animate-pop { animation: pop 0.26s var(--ease-spring) both; }
+@utility animate-sheet { animation: sheet-up 0.32s var(--ease-out-soft) both; }
+@utility animate-side { animation: slide-side 0.3s var(--ease-out-soft) both; }
+@utility pulse-alert { animation: pulse-ring 2s ease-out infinite; }
+
+@utility stagger {
+  & > * { animation: rise 0.44s var(--ease-out-soft) both; }
+  & > *:nth-child(1) { animation-delay: 0.02s }
+  & > *:nth-child(2) { animation-delay: 0.06s }
+  & > *:nth-child(3) { animation-delay: 0.1s }
+  & > *:nth-child(4) { animation-delay: 0.14s }
+  & > *:nth-child(5) { animation-delay: 0.18s }
+  & > *:nth-child(6) { animation-delay: 0.22s }
+  & > *:nth-child(7) { animation-delay: 0.26s }
+  & > *:nth-child(8) { animation-delay: 0.3s }
+  & > *:nth-child(n+9) { animation-delay: 0.34s }
+}
+
+@utility skeleton { position: relative; overflow: hidden; background: var(--color-paper-2); border-radius: 0.5rem; }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-surface) 70%, transparent), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+/* ============================================================================
+   هيكل التطبيق
+   ========================================================================= */
+@utility safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+@utility safe-top { padding-top: max(env(safe-area-inset-top), 0rem); }
+@utility screen-h { height: 100vh; height: 100dvh; }
+@utility screen-min-h { min-height: 100vh; min-height: 100dvh; }
+
+/* عنصر القائمة الجانبية — على ورق فاتح، لا على لوح أسود */
+.nav-item {
+  position: relative;
+  display: flex; align-items: center; gap: 0.6rem;
+  min-height: 2.25rem;
+  border-radius: 10px;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem; line-height: 1.5rem;
+  color: var(--color-ink-2);
+  transition: background-color 0.16s, color 0.16s;
+}
+.nav-item:hover { background: color-mix(in oklab, var(--color-paper-2) 70%, transparent); color: var(--color-ink); }
+.nav-item[aria-current="page"] { background: var(--color-brand-soft); color: var(--color-brand-dark); font-weight: 700; }
+
+/* ============================================================================
+   ردود المساعد / Markdown
+   ========================================================================= */
+.prose-chat { color: var(--color-ink); }
+.prose-chat h1, .prose-chat h2, .prose-chat h3 { font-weight: 700; margin: 0.8em 0 0.3em; }
+.prose-chat h2 { font-size: 1.05rem; } .prose-chat h3 { font-size: 1rem; }
+.prose-chat ul { list-style: disc; padding-inline-start: 1.3em; margin: 0.4em 0; }
+.prose-chat ol { list-style: decimal; padding-inline-start: 1.3em; margin: 0.4em 0; }
+.prose-chat li { margin: 0.15em 0; }
+.prose-chat li::marker { color: var(--color-muted); }
+.prose-chat p { margin: 0.4em 0; }
+.prose-chat strong { font-weight: 700; }
+.prose-chat table { border-collapse: collapse; margin: 0.6em 0; font-size: 0.85rem; width: 100%; }
+.prose-chat td, .prose-chat th { border: 1px solid var(--color-line); padding: 5px 9px; }
+.prose-chat th { background: var(--color-paper-2); font-weight: 700; }
+.prose-chat code { background: var(--color-paper-2); padding: 0 4px; border-radius: 4px; direction: ltr; unicode-bidi: embed; font-size: 0.9em; }
+.prose-chat a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 2px; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { box-shadow: none !important; border: none !important; }
+  .card { break-inside: avoid; }
+}

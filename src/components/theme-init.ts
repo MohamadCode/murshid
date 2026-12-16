@@ -1,0 +1,3 @@
+// وحدة عادية (ليست "use client") حتى يتمكّن التخطيط الجذري من تضمينها مباشرة.
+/** تعمل في <head> قبل أول رسم: الاختيار المحفوظ أولًا، وإلا فإعداد الجهاز. */
+export const THEME_INIT = `(function(){try{var d=document.documentElement;d.dataset.js="1";var s=null;try{s=localStorage.getItem("murshid-theme")}catch(e){}if(s==="light"){d.dataset.theme="light";d.classList.add("theme-light");return}if(s==="dark"){d.dataset.theme="dark";return}if(d.dataset.theme)return;var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);d.dataset.theme=m?m[1]:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})()`;
