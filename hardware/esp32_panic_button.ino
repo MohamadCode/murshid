@@ -7,8 +7,8 @@ const char* WIFI_SSID = "YOUR_WIFI";
 const char* WIFI_PASS = "YOUR_PASSWORD";
 const char* SERVER    = "https://your-app.vercel.app/api/iot/ingest"; // or http://<PC-IP>:3000/api/iot/ingest
 const char* DEVICE_KEY = "murshid-iot-demo-key";                     // must match IOT_DEVICE_KEY
-const char* PANIC_ID  = "PANIC-B40";
-const char* OCC_ID    = "OCC-B40-S1";
+const char* PANIC_ID  = "PANIC-A1";
+const char* OCC_ID    = "OCC-A1-S1";
 
 const int BUTTON_PIN = 14;
 const int PIR_PIN = 27;

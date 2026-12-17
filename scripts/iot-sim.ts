@@ -1,7 +1,7 @@
 /**
  * IoT simulator: behaves like ESP32 devices on campus.
  *   npm run iot:sim                       # occupancy updates every 5s
- *   npm run iot:sim -- --panic PANIC-B40  # press a panic button once
+ *   npm run iot:sim -- --panic PANIC-A1  # press a panic button once
  *   npm run iot:sim -- --url https://your-app.vercel.app
  */
 import "./_env";
@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const get = (k: string, d: string) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const url = get("--url", "http://localhost:3000") + "/api/iot/ingest";
 const key = process.env.IOT_DEVICE_KEY || "murshid-iot-demo-key";
-const rooms: [string, number][] = [["OCC-B25-S1", 40], ["OCC-B25-S2", 30], ["OCC-B25-S3", 8], ["OCC-B25-S4", 8], ["OCC-B10-S1", 24], ["OCC-B40-S1", 60]];
+const rooms: [string, number][] = [["OCC-A1-S1", 48], ["OCC-A1-S2", 10]];
 
 async function send(body: unknown) {
   const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "x-device-key": key }, body: JSON.stringify(body) });
@@ -19,7 +19,7 @@ async function send(body: unknown) {
 
 (async () => {
   if (args.includes("--panic")) {
-    console.log(await send({ device_id: get("--panic", "PANIC-B40"), type: "panic", value: { battery: 91 } }));
+    console.log(await send({ device_id: get("--panic", "PANIC-A1"), type: "panic", value: { battery: 91 } }));
     return;
   }
   const state = Object.fromEntries(rooms.map(([id, cap]) => [id, Math.floor(cap / 3)]));
