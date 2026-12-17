@@ -4,7 +4,7 @@
 
 **An Arabic-first, AI-powered student-success platform that brings a university student's whole journey, from first semester to first job, into one place.**
 
-[Live demo](LIVE_DEMO_URL) · [Case study](docs/CASE_STUDY.md) · [Arabic README](docs/ar/README.ar.md)
+[Live demo](https://murshid-rose.vercel.app) · [Case study](docs/CASE_STUDY.md) · [Arabic README](docs/ar/README.ar.md)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-149eca?logo=react)
