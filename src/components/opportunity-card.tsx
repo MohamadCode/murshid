@@ -11,7 +11,22 @@ const KIND: Record<string, [string, string]> = {
 export function OpportunityCard({ o, applied }: { o: any; applied?: boolean }) {
   const t = useT();
   const [done, setDone] = useState(!!applied);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const m = o.match;
+  const apply = async () => {
+    setBusy(true);
+    setFailed(false);
+    try {
+      const r = await fetch("/api/opportunities/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ opportunity_id: o.id }) });
+      if (r.ok) setDone(true);
+      else setFailed(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
     <div className="card !p-4">
       <div className="flex items-start justify-between gap-2">
@@ -33,11 +48,12 @@ export function OpportunityCard({ o, applied }: { o: any; applied?: boolean }) {
       </div>
       <ul className="mt-2 text-xs text-muted">{m.reasons.map((r: any, i: number) => <li key={i}>{r.ok ? "" : ""} {t(r.ar, r.en)}</li>)}</ul>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button disabled={done} onClick={async () => { await fetch("/api/opportunities/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ opportunity_id: o.id }) }); setDone(true); }} className="btn-primary !py-1.5">
-          {done ? `${t("تم التقديم/التسجيل", "Applied")}` : ["coop", "summer", "job"].includes(o.kind) ? t("قدّم بسيرتك الذاتية", "Apply with my CV") : t("سجّل", "Register")}
+        <button disabled={done || busy} onClick={apply} className="btn-primary !py-1.5">
+          {done ? t("تم التقديم/التسجيل", "Applied") : busy ? "…" : ["coop", "summer", "job"].includes(o.kind) ? t("قدّم بسيرتك الذاتية", "Apply with my CV") : t("سجّل", "Register")}
         </button>
         {o.url && <a href={o.url} target="_blank" rel="noreferrer" className="btn-ghost !py-1.5">{t("الرابط", "Link")}</a>}
       </div>
+      {failed && <div role="alert" className="mt-2 text-sm text-red-600">{t("تعذّر إرسال الطلب، حاول مرة أخرى.", "Couldn't submit your application. Please try again.")}</div>}
     </div>
   );
 }

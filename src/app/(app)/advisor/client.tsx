@@ -11,9 +11,20 @@ export function AdviseeRow({ s, risk }: { s: any; risk: any }) {
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState("");
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const send = async () => {
-    await fetch("/api/advisor/message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ student_id: s.id, body: msg }) });
-    setSent(true);
+    setBusy(true);
+    setFailed(false);
+    try {
+      const r = await fetch("/api/advisor/message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ student_id: s.id, body: msg }) });
+      if (r.ok) setSent(true);
+      else setFailed(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
   return (
     <>
@@ -30,8 +41,9 @@ export function AdviseeRow({ s, risk }: { s: any; risk: any }) {
             <ul className="text-sm list-disc ps-5">{risk.factors.map((f: string, i: number) => <li key={i}>{f}</li>)}</ul>
             <div className="mt-2 flex gap-2">
               <input className="input" placeholder={t("رسالة للطالب (مثال: أود مقابلتك هذا الأسبوع)", "Message (e.g. let's meet this week)")} value={msg} onChange={(e) => setMsg(e.target.value)} />
-              <button disabled={!msg || sent} onClick={send} className="btn-primary">{sent ? "" : t("إرسال", "Send")}</button>
+              <button disabled={!msg || sent || busy} onClick={send} className="btn-primary">{sent ? t("أُرسلت", "Sent") : busy ? "…" : t("إرسال", "Send")}</button>
             </div>
+            {failed && <div role="alert" className="mt-2 text-sm text-red-600">{t("لم تُرسل الرسالة، حاول مرة أخرى.", "The message wasn't sent. Please try again.")}</div>}
           </td>
         </tr>
       )}
