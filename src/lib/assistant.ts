@@ -10,6 +10,7 @@ import { matchedOpportunities, matchedScholarships, careerReadiness, studyPartne
 import { shortestPath } from "./campus";
 import { notify, notifyRole } from "./notify";
 import { DAY_AR, minToTime } from "./text";
+import { NEXT_TERM } from "./seed";
 
 export interface ChatTurn { role: "user" | "assistant"; content: string }
 export interface Card { type: string; data: any }
@@ -285,6 +286,20 @@ export async function chat(
   }
 }
 
+/** Next term's recommended courses that have sections, in priority order, within the student's credit limit. */
+async function recommendedOfferedCodes(s: Student): Promise<string[]> {
+  const rec = await recommendCourses(s);
+  const offered = new Set((await q<{ code: string }>("select distinct course_code as code from sections where term=$1", [NEXT_TERM])).map((o) => o.code));
+  const out: string[] = [];
+  let credits = 0;
+  for (const r of rec.list) {
+    if (!offered.has(r.code) || credits + r.credits > rec.maxCredits) continue;
+    out.push(r.code);
+    credits += r.credits;
+  }
+  return out;
+}
+
 /** Keyword router used when no API key is configured (keeps the demo working offline). */
 async function fallback(text: string, s: Student, lang: string, cards: Card[], noKeyNote = true) {
   const t = text.toLowerCase();
@@ -293,9 +308,17 @@ async function fallback(text: string, s: Student, lang: string, cards: Card[], n
   const codes = [...new Set((text.toUpperCase().match(/[A-Z]{2,4}\s?\d{3}/g) || []).map((c) => c.replace(/\s/g, "")))];
   const run = async (name: string, input: any = {}) => { tools.push(name); return runTool(name, input, s, cards); };
   let reply = "";
-  if (/جدول|تعارض|شعب|schedule|timetable/.test(t) && codes.length) {
-    const r: any = await run("build_schedule", { courses: codes, free_days: /خميس|thu/.test(t) ? ["THU"] : undefined });
-    reply = ar ? `وجدت ${r.options.length} جدول/جداول بدون تعارض للمواد: ${codes.join("، ")}.` : `Found ${r.options.length} conflict-free option(s) for ${codes.join(", ")}.`;
+  const wantsSchedule = /جدول|تعارض|شعب|schedule|timetable/.test(t);
+  // No course codes in the request: plan the student's own recommended courses, never a fixed list.
+  const scheduleCodes = wantsSchedule && !codes.length ? await recommendedOfferedCodes(s) : codes;
+  if (wantsSchedule && scheduleCodes.length) {
+    const r: any = await run("build_schedule", { courses: scheduleCodes, free_days: /خميس|thu/.test(t) ? ["THU"] : undefined });
+    reply = ar ? `وجدت ${r.options.length} جدول/جداول بدون تعارض للمواد: ${scheduleCodes.join("، ")}.` : `Found ${r.options.length} conflict-free option(s) for ${scheduleCodes.join(", ")}.`;
+  } else if (wantsSchedule && !codes.length) {
+    await run("recommend_courses");
+    reply = ar
+      ? "لا توجد شعب مطروحة الفصل القادم لأي من المقررات المقترحة لك، لذلك لا يمكن بناء جدول الآن. هذه مقرراتك المقترحة:"
+      : "None of your recommended courses has sections next term, so I can't build a timetable yet. Here are your recommended courses:";
   } else if (/وين|أين|اين|مبنى|قاعة|مكتب|where|building|room|office/.test(t)) {
     const r: any = await run("find_campus_location", { query: text });
     const h = r.results[0];

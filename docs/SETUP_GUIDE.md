@@ -233,11 +233,11 @@ These were the prices in September 2026, and they may change. Check the official
 ### Suggested demo script (5 minutes)
 
 1. Sign in as Mohammed M. (`mohammed.m@murshid.edu`). The journey dashboard shows his GPA, risk score, career readiness and upcoming deadlines.
-2. In the assistant, ask for a clash-free timetable for CS350, CS353 and CS360 with no lectures on Thursday. The assistant returns the best options and explains any course it had to leave out.
-3. Ask "Where is the Admissions and Registration office?", open the map to see the route, then switch on the step-free route.
-4. In the study companion, choose CS350 and ask "Explain normalization with an example". The answer cites the source page. Then ask for a quiz.
-5. In the internship list, open the data-analyst internship. He matches 74% and sees the skills he is missing.
-6. Sign in as the employer (`company@horizon.example`) and compare him with Amjad, who matches 100% for the same internship.
+2. In the internship list, open the data-analyst internship. He matches 74% and sees the skills he is missing.
+3. Sign in as the employer (`company@horizon.example`) and compare him with Amjad, who matches 100% for the same internship.
+4. Sign in as Sara (`student@murshid.edu`). In the assistant, tap the suggested question for a clash-free timetable of her recommended courses with no lectures on Thursday. The assistant plans only courses she still needs and returns the best options.
+5. Ask "Where is the Admissions and Registration office?", open the map to see the route, then switch on the step-free route.
+6. In the study companion, choose CS350 and ask "Explain normalization with an example". The answer cites the source page. Then ask for a quiz.
 7. Sign in as the advisor. Ali is on the early-warning list with the reasons behind his risk score.
 8. Press the SOS button on a student account. It shows up in the security console right away. Finish on the admin impact dashboard.
 
