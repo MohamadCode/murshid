@@ -1,1 +1,1 @@
-ضع ملفات PDF للمناهج هنا داخل مجلد باسم رمز المقرر، مثل: data/materials/CS201/lecture-notes.pdf ثم شغّل: npm run ingest
+Put course PDF files here, inside a folder named after the course code, for example `data/materials/CS201/lecture-notes.pdf`, then run `npm run ingest`.

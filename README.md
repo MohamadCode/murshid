@@ -4,7 +4,7 @@
 
 An Arabic-first student-success platform that brings a university student's whole journey, from first semester to first job, into one place.
 
-[Live demo](https://murshid-rose.vercel.app) · [Case study](docs/CASE_STUDY.md) · [Development guide](docs/DEVELOPMENT.md) · [Arabic README](docs/ar/README.ar.md)
+[Live demo](https://murshid-rose.vercel.app) · [Case study](docs/CASE_STUDY.md) · [Development guide](docs/DEVELOPMENT.md) · [Development plan](docs/DEVELOPMENT_PLAN.md)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-19-149eca?logo=react)
@@ -28,14 +28,14 @@ An Arabic-first student-success platform that brings a university student's whol
 
 ## Team
 
-Murshid was built by four Computer Science students in Saudi Arabia.
+Murshid was built by four university students in Saudi Arabia.
 
-| Name | Role |
-|---|---|
-| [Ali Alwosaibi](https://github.com/AliWosaibi20) | Team lead, backend development |
-| [Mohammed Munla](https://github.com/MohamadCode) | Frontend lead, backend development |
-| Mohammed Alrazihan | Database design and security |
-| Amjad Alzahrani | Original idea and solution design |
+| Name | Major | Role |
+|---|---|---|
+| [Ali Alwosaibi](https://github.com/AliWosaibi20) | Computer Science | Team lead, backend development |
+| [Mohammed Munla](https://github.com/MohamadCode) | Computer Science | Frontend lead, backend development |
+| Mohammed Alrazihan | Data Science | Database design and security |
+| Amjad Alzahrani | Digital Media | Original idea and solution design |
 
 ## The problem
 
@@ -162,7 +162,7 @@ All demo accounts use the password `demo1234`.
 | Academic advisor | `advisor@murshid.edu` | Advisees and the early-warning list |
 | Administrator | `admin@murshid.edu` | Analytics, users and roles, audit log, course materials |
 
-Other staff roles: `counselor@`, `clinic@`, `library@`, `security@` and `access@murshid.edu`.
+There is also a general student account, `student@murshid.edu`, and staff accounts for the other roles: `counselor@`, `clinic@`, `library@`, `security@` and `access@murshid.edu`.
 
 ## Roadmap
 
@@ -173,7 +173,7 @@ Other staff roles: `counselor@`, `clinic@`, `library@`, `security@` and `access@
 
 ## Background
 
-We built Murshid for the FARQ Hackathon 2026 at Al Yamamah University (Track 1: "A difference in the student's journey"), where the team qualified for the onsite final in Al Khobar. Feature priorities came from the student survey and the team's [development plan](docs/Murshid_Development_Plan.pdf). The [case study](docs/CASE_STUDY.md) covers the design decisions, trade-offs and lessons learned.
+We built Murshid for the [FARQ Hackathon 2026](https://www.farq-hackathon-yu.com/) at Al Yamamah University (Track 1: "A difference in the student's journey"), where the team qualified for the onsite final in Al Khobar. Feature priorities came from the student survey and the team's [development plan](docs/DEVELOPMENT_PLAN.md). The [case study](docs/CASE_STUDY.md) covers the design decisions, trade-offs and lessons learned.
 
 All university data in this repository is fictional ("Future University"). It contains no real student records.
 
