@@ -14,7 +14,7 @@
 ![Claude](https://img.shields.io/badge/AI-Claude%20tool%20use-d97757)
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000?logo=vercel)
 
-<img src="docs/screenshots/dashboard.png" alt="Murshid student dashboard (Arabic, right-to-left)" width="900">
+<img src="docs/screenshots/dashboard-scroll.gif" alt="Scrolling through the Murshid student dashboard (Arabic, right-to-left)" width="900">
 
 </div>
 
