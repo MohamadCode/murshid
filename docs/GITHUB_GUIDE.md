@@ -1,124 +1,75 @@
-# Publishing the project to GitHub
+# Working on the repository
 
-> The team wrote this guide during the FARQ Hackathon, when the repository lived under Ali's GitHub account and the Vercel project sat in a team called SEU. The steps still apply, but the account names in them are placeholders.
+How the team works with the code on GitHub and how changes reach the live site. The repository is public at [MohamadCode/murshid](https://github.com/MohamadCode/murshid), and Vercel deploys the `main` branch to [murshid-rose.vercel.app](https://murshid-rose.vercel.app).
 
-The goal is for any team member to be able to fix the site and redeploy it without you. Once you have gone through this guide one time, every `git push` deploys to Vercel automatically.
+## How it fits together
 
-## Why GitHub instead of uploading from your computer?
+- GitHub holds the code and its full history, so any earlier version can be restored.
+- The Vercel project is linked to the repository. Every push to `main` triggers a new production deployment, which usually takes under a minute.
+- Secrets (`AUTH_SECRET` and, when set, `DATABASE_URL` and `ANTHROPIC_API_KEY`) live in the Vercel project's Environment Variables. They are never in the repository.
 
-| Today (without GitHub) | With GitHub |
-|---|---|
-| Only you have the code, on your desktop | Everyone has the code, and a copy is saved in the cloud |
-| Deploying needs your computer and your account | Any member can make changes and push them, and deployment happens on its own |
-| There is no history of changes | Every change is recorded, and you can go back to any earlier version |
-| If the site goes down while you're away, it stays down | Any member can fix it within minutes |
+## Getting access
 
-## Part 1: Create the repository (you do this once)
+Anyone can clone the public repository. To push changes, a team member needs to be a collaborator:
 
-### 1. Create an empty repository
+1. The owner opens the repository's Settings > Collaborators and clicks Add people.
+2. They enter the teammate's GitHub username or email.
+3. The teammate accepts the email invitation. Write access is enough to push, and it does not allow deleting the repository.
 
-1. Open <https://github.com/new>.
-2. Set the repository name to `murshid`.
-3. Choose Private. The project has settings that don't need to be public.
-4. Leave `Add a README`, `.gitignore` and `license` unticked. The project already has all three.
-5. Click Create repository.
+People outside the team can contribute by forking the repository and opening a pull request.
 
-### 2. Push the project
+## Making a change
 
-Open PowerShell inside the project folder and paste these lines one at a time:
+### 1. Get the code (once)
 
-```powershell
-git init
-git add .
-git commit -m "Murshid V8"
-git branch -M main
-git remote add origin https://github.com/<your-account>/murshid.git
-git push -u origin main
 ```
-
-> The first `git push` asks you to sign in. A browser window opens, where you sign in to GitHub and allow access.
-> If `git` isn't installed, download it from <https://git-scm.com/download/win> and then reopen PowerShell.
-
-To check that it worked, open the repository page on GitHub. You should see the `src` folder and the `package.json` file.
-
-> The `.env.local` file that holds your keys is not uploaded. Its name is listed in `.gitignore`, so Git skips it automatically. Never delete that line.
-
-## Part 2: Add the team as collaborators
-
-1. On the repository page, go to Settings > Collaborators (in the left sidebar).
-2. Click Add people.
-3. Type each member's GitHub username or email address and select them from the list.
-4. Repeat this for all three: Mohammed Alrazihan, Mohammed Munla and Amjad Alzahrani.
-5. Each of them gets an invitation by email and has to accept it before the repository appears in their account.
-
-> The default permission is Write, which is enough. It lets them change the code and push, but not delete the repository.
-
-## Part 3: Connect Vercel to the repository
-
-This is the most important step, because it is what makes deployment automatic.
-
-1. Open the murshid project on vercel.com.
-2. Go to Settings > Git > Connect Git Repository.
-3. Choose GitHub, give Vercel permission, then select the `murshid` repository.
-4. Set Production Branch to `main`.
-
-From now on, every `git push` to `main` deploys the site automatically within 40 seconds, and you won't need to run any vercel commands.
-
-> Environment variables (`DATABASE_URL` and the others) stay in the Vercel dashboard as they are. Connecting the repository doesn't change them.
-
-## Part 4: What a teammate does if the site breaks while you're away
-
-Send them these steps as written.
-
-### Step 1: Download the project (only once)
-
-```powershell
-git clone https://github.com/<ali-account>/murshid.git
+git clone https://github.com/MohamadCode/murshid.git
 cd murshid
 npm install
+cp .env.example .env.local      # Windows: copy .env.example .env.local
 ```
 
-### Step 2: Run it on your computer to test the fix
+### 2. Run it and test your change
 
-```powershell
-copy .env.example .env.local
+```
 npm run dev
 ```
 
-Open <http://localhost:3000>. A local database is created automatically with the full demo data. The password for every account is `demo1234`.
+Open <http://localhost:3000>. A local database with the full demo data is created automatically, and every demo account uses the password `demo1234`.
 
-### Step 3: Make your changes, then push
+### 3. Push
 
-```powershell
+```
 git pull
 git add .
 git commit -m "Short description of what you changed"
 git push
 ```
 
-Vercel deploys the change by itself within 40 seconds. You can follow the progress under Deployments on vercel.com.
+Vercel builds and deploys the change by itself. You can follow it under Deployments on vercel.com.
 
-### Step 4: If you break something, roll back right away
+### 4. If a change breaks the site
 
-On vercel.com, open Deployments, pick the latest deployment with the status Ready, open the `···` menu and choose Promote to Production.
+The fastest fix is a rollback in Vercel: open Deployments, pick the previous deployment with the status Ready, open its `⋯` menu and choose Promote to Production. On the free Hobby plan this only works for the production deployment right before the current one. The [deployment and emergency guide](DEPLOYMENT.md) covers other failures.
 
-It takes less than a minute, and the site returns to its last working state without anyone touching the code.
+To undo the change in the code as well, revert the commit and push:
 
-## Give your team these permissions too
+```
+git revert <commit-hash>
+git push
+```
 
-GitHub alone isn't enough if they need to fix something outside the code.
+## Services besides GitHub
 
-| Service | What they can do | How to add them |
+| Service | What it is used for | Who manages it |
 |---|---|---|
-| Vercel | Review error logs, roll back to an earlier version, edit environment variables | vercel.com > SEU team > Settings > Members > Invite |
-| Supabase | Wake the database if it has been paused, read the Postgres logs | supabase.com > Organization > Team > Invite member |
+| Vercel | Deployments, logs, rollbacks and environment variables | The owner of the Vercel project |
+| Supabase (optional) | A persistent PostgreSQL database. The public demo does not use one | The owner of the Supabase project, who can invite members under Organization > Team |
 
-> Add at least one member other than yourself to each service. If you are the only person who can act, the whole project depends on you being available.
+## Rules that prevent most problems
 
-## Short rules that prevent most problems
-
-1. Run `git pull` before you start any work. It prevents conflicts with a teammate's changes.
-2. Never push `.env.local`. If you see it in `git status`, something is wrong with `.gitignore`.
-3. Write commit messages that describe the change. A message like "update" tells you nothing a week later, when you are looking for the cause of a bug.
-4. Test locally before you push by running `npm run build`. If it builds locally, it builds on Vercel.
-5. Don't edit files directly on the GitHub website, except to fix a small piece of text. An untested edit puts the mistake live immediately.
+1. Run `git pull` before you start work, so you build on your teammates' latest changes.
+2. Never commit `.env.local`. It is listed in `.gitignore`, so if it shows up in `git status`, something is wrong.
+3. Write commit messages that describe the change. "update" tells you nothing a week later, when you are looking for the cause of a bug.
+4. Run `npm run build` before you push. If it builds locally, it builds on Vercel.
+5. Only edit files directly on the GitHub website for small text fixes, because an untested edit goes live immediately.

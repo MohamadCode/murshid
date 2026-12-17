@@ -74,4 +74,4 @@ The repository deploys to Vercel as is. Import it, set `AUTH_SECRET`, and option
 
 Without `DATABASE_URL`, each serverless instance keeps its own temporary PGlite database in `/tmp`. That works for a demo, but the data resets whenever an instance restarts. Use Supabase for data that should persist. `vercel.json` schedules a daily request to `/api/keepalive` so that a free Supabase project is not paused after seven days without activity.
 
-The [deployment and emergency guide](DEPLOYMENT.md) covers each step in detail, including Supabase setup and what to do when something breaks during a demo. The [setup guide](SETUP_GUIDE.md) walks through installing and using the app. The [GitHub guide](GITHUB_GUIDE.md) explains how the team shared the repository and connected it to Vercel.
+The [deployment and emergency guide](DEPLOYMENT.md) covers each step in detail, including Supabase setup and what to do when something breaks. The [setup guide](SETUP_GUIDE.md) walks through installing and using the app. The [repository guide](GITHUB_GUIDE.md) explains how the team works with the code and how a push reaches the live site.

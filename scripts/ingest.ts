@@ -1,8 +1,8 @@
 /**
  * Bulk-ingest course materials (PDF / PPTX / TXT) into the database.
  *
- *   data/materials/CS210/Database-Textbook.pdf
- *   data/materials/CS220/Algorithms.pdf
+ *   data/materials/CS350/Database-Textbook.pdf
+ *   data/materials/CS353/Algorithms.pdf
  *
  *   npm run ingest                 # all folders, skips files already indexed
  *   npm run ingest -- --force      # re-index everything
@@ -24,7 +24,7 @@ const root = dirArg >= 0 ? args[dirArg + 1] : path.join(process.cwd(), "data", "
 async function main() {
   if (!fs.existsSync(root)) throw new Error(`Folder not found: ${root}`);
   const courses = fs.readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory());
-  if (!courses.length) console.log(`No course folders in ${root}. Create e.g. ${path.join(root, "CS210")} and put PDFs inside.`);
+  if (!courses.length) console.log(`No course folders in ${root}. Create e.g. ${path.join(root, "CS350")} and put PDFs inside.`);
   let totalPages = 0;
   const started = Date.now();
   for (const c of courses) {
@@ -44,7 +44,7 @@ async function main() {
         onProgress: (d, n) => process.stdout.write(`\r⏳ ${code}/${f} … ${d}/${n} pages   `),
       });
       totalPages += r.pages;
-      console.log(`\r✅ ${code}/${f}: ${r.pages} pages in ${((Date.now() - t0) / 1000).toFixed(1)}s${r.scanned ? "  ⚠️ looks scanned — run OCR first (see SETUP guide)" : ""}`);
+      console.log(`\r✅ ${code}/${f}: ${r.pages} pages in ${((Date.now() - t0) / 1000).toFixed(1)}s${r.scanned ? "  ⚠️ looks scanned — run OCR first (see docs/SETUP_GUIDE.md)" : ""}`);
     }
   }
   console.log(`\nDone. ${totalPages} new pages indexed in ${((Date.now() - started) / 1000).toFixed(0)}s.`);

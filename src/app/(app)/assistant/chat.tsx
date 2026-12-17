@@ -29,10 +29,10 @@ const TOOL_LABEL: Record<string, [string, string]> = {
 
 const SUGGEST: [string, string][] = [
   ["ما المواد التي تنصحني بتسجيلها الفصل القادم؟", "Which courses should I take next term?"],
-  ["أبغى أسجل CS230 و CS250 و CS301 و ENG102 بدون تعارض وبدون محاضرات يوم الخميس", "Build a timetable for CS230, CS250, CS301, ENG102 with no Thursday classes"],
+  ["أبغى أسجل CS350 و CS353 و CS360 بدون تعارض وبدون محاضرات يوم الخميس", "Build a timetable for CS350, CS353 and CS360 with no Thursday classes"],
   ["وين مكتب القبول والتسجيل؟ أنا في مبنى A2", "Where is the registrar office? I'm in A2"],
   ["هل أنا معرّضة للتعثر؟ وكم أحتاج لرفع معدلي إلى 2.75؟", "Am I at academic risk? What do I need to reach a 2.75 GPA?"],
-  ["اشرح لي التطبيع Normalization في قواعد البيانات من المنهج", "Explain normalization from the CS210 material"],
+  ["اشرح لي التطبيع Normalization في قواعد البيانات من المنهج", "Explain normalization from the CS350 material"],
   ["ما المنح التي أستحقها؟", "Which scholarships am I eligible for?"],
   ["أبحث عن تدريب تعاوني في تحليل البيانات", "Find a data analytics co-op"],
   ["أحس بضغط كبير بسبب الاختبارات", "I feel very stressed about exams"],

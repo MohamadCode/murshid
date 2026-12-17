@@ -11,7 +11,7 @@ export const CURRENT_TERM = "2026-FA";
 export const NEXT_TERM = "2027-SP";
 export const DEMO_PASSWORD = "demo1234";
 
-/** حسابات العرض التي تُستخدم في العرض التقديمي أمام اللجنة. كلمة المرور لجميعها DEMO_PASSWORD. */
+/** حسابات العرض التوضيحي (انظر README). كلمة المرور لجميعها DEMO_PASSWORD. */
 export const DEMO_ACCOUNTS = {
   struggling: "ali@murshid.edu",      // علي الوصيبعي — سنة ثالثة متعثر
   freshman: "mohammed.r@murshid.edu", // محمد الرزيحان — مستجد
@@ -368,7 +368,7 @@ export async function seedDatabase(d: D) {
       story: "بدأ متدربًا في الأنظمة المدمجة وانتقل لهندسة الأنظمة السحابية بعد التخرج.",
     }, []],
 
-    // ---------- حسابات العرض الأربعة (للعرض أمام اللجنة) ----------
+    // ---------- حسابات العرض الأربعة ----------
     // ١) طالب السنة الثالثة المتعثر: مؤشر خطر مرتفع يظهر في لوحة المرشد.
     [DEMO_ACCOUNTS.struggling, "علي الوصيبعي", "Ali Alwosaibi", {
       student_no: "443100301", major_code: "CS", level: 5, gpa: 1.95, prev_gpa: 2.38, credits_done: 24, max_credits: 13,
@@ -592,7 +592,7 @@ export async function seedDatabase(d: D) {
       min_gpa: o[4], min_credits: o[5], skills: o[6], city: o[7], duration: o[8], description: o[9], deadline: addDays(o[10]),
     });
 
-  // ---------- مقارنة أمام اللجنة: متقدمان على الفرصة نفسها ----------
+  // ---------- مقارنة: متقدمان على الفرصة نفسها ----------
   // أمجاد (متفوقة، تمتلك كامل مهارات الفرصة) مقابل محمد منلا (متوسط، ينقصه ٣ مهارات).
   // نسبة التطابق المحسوبة في matchOpportunity: ٣٠ تخصص + ٢٠ معدل + ١٥ ساعات + ٣٥ مهارات.
   const coopId = oppId["متدرب تحليل بيانات (تدريب تعاوني)"];
@@ -653,7 +653,7 @@ export async function seedDatabase(d: D) {
   await note(company, "متقدمان جديدان على فرصة متدرب تحليل بيانات", "أعلى تطابق: ١٠٠٪", "/partners");
 
   // ---------- Demo course material ----------
-  const mat = await ins(d, "materials", { course_code: "CS350", title: "ملخص تجريبي – قواعد البيانات (Demo)", filename: "demo-cs210.txt", pages: 3 });
+  const mat = await ins(d, "materials", { course_code: "CS350", title: "ملخص تجريبي – قواعد البيانات (Demo)", filename: "demo-cs350.txt", pages: 3 });
   const pages = [
     "Chapter 1 – The Relational Model. A relation is a table with rows (tuples) and columns (attributes). A primary key uniquely identifies each tuple. A foreign key references the primary key of another relation and enforces referential integrity.",
     "Chapter 2 – Normalization. First normal form (1NF) requires atomic values. Second normal form (2NF) removes partial dependencies on a composite key. Third normal form (3NF) removes transitive dependencies. BCNF requires every determinant to be a candidate key.",

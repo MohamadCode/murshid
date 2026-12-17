@@ -23,7 +23,7 @@ export default async function Materials() {
           <UploadMaterial courses={courses.map((c: any) => c.code)} />
           <Card title={t("للملفات الكبيرة (مثل ٣٦ ملفًا × ٥٠٠ صفحة)", "For large collections")}>
             <ol className="list-decimal ps-5 text-sm space-y-1">
-              <li>{t("ضع الملفات في مجلد باسم رمز المقرر:", "Put files in a folder named by course code:")} <code>data/materials/CS210/</code></li>
+              <li>{t("ضع الملفات في مجلد باسم رمز المقرر:", "Put files in a folder named by course code:")} <code>data/materials/CS350/</code></li>
               <li>{t("شغّل الأمر:", "Run:")} <code>npm run ingest</code></li>
               <li>{t("يعالج السكربت كل الملفات مرة واحدة ويتخطى المعالَج مسبقًا.", "The script processes everything once and skips already-indexed files.")}</li>
             </ol>

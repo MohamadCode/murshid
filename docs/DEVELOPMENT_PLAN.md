@@ -2,6 +2,8 @@
 
 Prepared for Ali Alwosaibi (team lead), 17 September 2026. Version 1.0 (draft for review).
 
+> This is the plan as the team wrote it before the build, kept as a record of how features were chosen. Some names changed during development. The "Student Pulse" dashboard, for example, became "My university journey". The [README](../README.md) and the [setup guide](SETUP_GUIDE.md) describe what the current version includes.
+
 Track 1: A difference in student life
 
 This is a review document written before implementation. It covers the steps we will work on, improvements to the current features, and the proposed new features and pages, with each point explained separately.
