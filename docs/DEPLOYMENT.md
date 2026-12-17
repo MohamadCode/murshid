@@ -163,7 +163,7 @@ All four use the password `demo1234`. They are named after the team members, wit
 |---|---|---|---|
 | `ali@murshid.edu` | Ali Alwosaibi | Third year, GPA 1.95, failed CS242 and CS351, 81% attendance, one academic warning | Early warning: a risk score of 100 with its reasons, a remedial plan, and graduation moved back to 2028 |
 | `mohammed.r@murshid.edu` | Mohammed Alrazihan | New student, level 1, no academic record | The new-student journey, the level 1 plan and the campus map. The risk score is low because his GPA is zero only because he has no grades yet |
-| `mohammed.m@murshid.edu` | Mohammed Munla | Final semester, GPA 2.71, 57 credit hours | Applied for the co-op at a 74% match. The platform shows that SQL, Power BI and data visualization would raise it to 100% |
+| `mohammed.m@murshid.edu` | Mohammed Manla | Final semester, GPA 2.71, 57 credit hours | Applied for the co-op at a 74% match. The platform shows that SQL, Power BI and data visualization would raise it to 100% |
 | `amjad@murshid.edu` | Amjad Alzahrani | Final semester, GPA 3.94, 63 credit hours | Applied for the same opportunity at a 100% match, and shortlisted for an interview in the employer portal |
 
 How the match score works: it is out of 100 points across four criteria. Major is worth 30, GPA 20, completed credit hours 15 and skills 35. Both graduates meet the first three, so the whole difference comes from skills. Amjad has all four required skills (35 of 35) and Mohammed has one (9 of 35). The student sees the reason for the score and exactly what is missing.

@@ -392,7 +392,7 @@ export async function seedDatabase(d: D) {
     }, []],
 
     // ٣) خريج بمستوى متوسط يبحث عن تدريب تعاوني — يُقارَن بأمجاد على الفرصة نفسها.
-    [DEMO_ACCOUNTS.averageGrad, "محمد منلا", "Mohammed Munla", {
+    [DEMO_ACCOUNTS.averageGrad, "محمد منلا", "Mohammed Manla", {
       student_no: "442100320", major_code: "CS", level: 8, gpa: 2.71, prev_gpa: 2.68, credits_done: 57, max_credits: 15,
       attendance_rate: 0.88, warnings: 0,
       skills: ["Python", "Java", "Git", "Excel", "Communication"], career_goal: "Software Engineer",

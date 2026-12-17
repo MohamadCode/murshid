@@ -33,7 +33,7 @@ Murshid was built by four university students in Saudi Arabia.
 | Name | Major | Role |
 |---|---|---|
 | [Ali Alwosaibi](https://github.com/AliWosaibi20) | Computer Science | Team lead, backend development |
-| [Mohammed Munla](https://github.com/MohamadCode) | Computer Science | Frontend lead, backend development |
+| [Mohammed Manla](https://github.com/MohamadCode) | Computer Science | Frontend lead, backend development |
 | Mohammed Alrazihan | Data Science | Database design and security |
 | Amjad Alzahrani | Digital Media | Original idea and solution design |
 
