@@ -132,7 +132,6 @@ export async function recommendCourses(s: Student): Promise<{ list: Recommendati
     if (passed.has(c.code)) continue;
     const prereqOk = c.prereqs.every((p) => done.has(p));
     if (!prereqOk) continue;
-    if (c.code === "CS399" && s.credits_done < 100) continue;
     const reasons: Recommendation["reasons"] = [];
     let priority = 50 - c.level * 3;
     if (failed.has(c.code)) {
@@ -195,18 +194,18 @@ export async function graduationPlan(s: Student) {
   );
   const terms: { term: string; courses: { code: string; name_ar: string; name_en: string; credits: number }[]; credits: number }[] = [];
   const termNames = ["2027-SP", "2027-SU", "2027-FA", "2028-SP", "2028-FA", "2029-SP", "2029-FA", "2030-SP"];
-  let credits = s.credits_done + tr.filter((t) => t.status === "in_progress").reduce((a, t) => a + t.credits, 0);
   for (const term of termNames) {
     if (!remaining.length) break;
     const summer = term.endsWith("SU");
     const cap = summer ? 7 : 16;
     const avail = remaining
-      .filter((c) => c.prereqs.every((p) => done.has(p)) && (c.code !== "CS399" || credits >= 100) && (c.code !== "CS399" || !summer))
+      // Co-op (CS490) is gated by its prerequisite (CS489) and may fall in a summer term.
+      .filter((c) => c.prereqs.every((p) => done.has(p)))
       .sort((a, b) => a.level - b.level);
     const chosen: typeof avail = [];
     let sum = 0;
     for (const c of avail) {
-      if (c.code === "CS399") {
+      if (c.type === "coop") {
         if (chosen.length === 0) { chosen.push(c); sum += c.credits; break; }
         continue;
       }
@@ -214,7 +213,6 @@ export async function graduationPlan(s: Student) {
     }
     if (!chosen.length) continue;
     chosen.forEach((c) => done.add(c.code));
-    credits += sum;
     remaining = remaining.filter((c) => !chosen.includes(c));
     terms.push({ term, credits: sum, courses: chosen.map((c) => ({ code: c.code, name_ar: c.name_ar, name_en: c.name_en, credits: c.credits })) });
   }
