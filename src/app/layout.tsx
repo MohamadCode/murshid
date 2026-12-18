@@ -27,9 +27,29 @@ const naskh = localFont({
   display: "swap",
 });
 
+const SHARE_TITLE = "Murshid (مُرشد): one smart companion for the whole student journey";
+const SHARE_DESCRIPTION =
+  "An Arabic-first student-success platform for Saudi universities: advising, timetables, career readiness, wellbeing and campus services in one app, with an AI assistant.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://murshid-rose.vercel.app"),
   title: "مُرشد — منصة الطالب الجامعي",
   description: "منصة مُرشد: رحلة الطالب الجامعية من القبول حتى التخرج في مكان واحد.",
+  // Link previews (LinkedIn, X, WhatsApp…). The image comes from opengraph-image.png in this folder.
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Murshid",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    locale: "en_US",
+    alternateLocale: ["ar_SA"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {

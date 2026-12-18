@@ -1,2 +1,13 @@
+# Link-preview bots may read pages so shared links show a title and image.
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Discordbot
+Allow: /
+
+# Everything else (search engines included) stays out of the demo.
 User-agent: *
 Disallow: /
