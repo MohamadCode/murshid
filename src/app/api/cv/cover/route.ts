@@ -16,7 +16,10 @@ export const POST = handle(async (req: Request) => {
   const honesty =
     `The student's skills are exactly: ${JSON.stringify(skills)}. Mention only these skills and only projects, courses and experience that appear in the CV. ` +
     "Never claim a skill from the job posting that is not in that list; if the job asks for skills the student lacks, say briefly that they are keen to learn them. " +
-    "Do not invent employers, dates, numbers or achievements.";
+    "Do not invent employers, dates, numbers or achievements. " +
+    "Always write the requested text itself: never add notes to the reader of these instructions or comment on missing information; use [brackets] for unknown details.";
+  // No saved CV yet: fall back to the student's record so the letter still has facts to work from
+  const facts = cv?.data || { name: s.name_en, major: s.major_en, career_goal: s.career_goal, credits_completed: s.credits_done, skills: s.skills };
   if (!aiEnabled() || !(await consumeQuota(u.id))) return textResponse("_(وضع العرض — أضف مفتاح Claude لتوليد خطاب التقديم ونبذة LinkedIn)_");
   const task = kind === "linkedin"
     ? "Write a LinkedIn headline (max 120 chars) and an 'About' section (max 150 words) based on the CV."
@@ -25,6 +28,6 @@ export const POST = handle(async (req: Request) => {
     model: MODEL,
     max_tokens: 800,
     system: `${task} ${honesty} ${langInstruction(lang)}`,
-    messages: [{ role: "user", content: `CV:\n${JSON.stringify(cv?.data || {})}\n\nJob:\n${jobText || "(general)"}` }],
+    messages: [{ role: "user", content: `CV:\n${JSON.stringify(facts)}\n\nJob:\n${jobText || "(general)"}` }],
   });
 });
